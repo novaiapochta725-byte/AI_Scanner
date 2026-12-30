@@ -166,18 +166,15 @@ export function parseJsonFromText(text) {
     try {
       return JSON.parse(candidate);
     } catch {
-      /* try next */
     }
   }
   throw new Error('Failed to parse JSON response.');
 }
 
-/** Try hard to recover JSON object from messy / truncated model output */
 export function parseJsonLenient(text) {
   try {
     return parseJsonFromText(text);
   } catch {
-    /* fall through */
   }
 
   const block = extractJsonBlock(text);

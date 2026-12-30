@@ -32,7 +32,6 @@ async function hapticSuccess() {
       await Haptics.impact({ style: ImpactStyle.Light });
     }
   } catch {
-    /* optional */
   }
 }
 const $ = (sel) => document.querySelector(sel);
@@ -238,7 +237,6 @@ async function backgroundEnrichProduct(visual) {
       void findPricesForProduct(merged);
     }
   } catch {
-    /* background enrich is optional */
   }
 }
 

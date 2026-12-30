@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Build unsigned .ipa for Sideloadly / AltStore (no Apple secrets needed)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

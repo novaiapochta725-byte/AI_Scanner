@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# CI: generate Capacitor iOS project even if ios/ contains only docs
 set -euo pipefail
 
 WORKSPACE="ios/App/App.xcworkspace/contents.xcworkspacedata"

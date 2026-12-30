@@ -75,7 +75,6 @@ async function migrateElectronApiKey() {
     const legacyKey = await window.electronBridge.exportLegacyApiKey();
     if (legacyKey) await storage.saveApiKey(legacyKey);
   } catch {
-    /* ignore */
   }
 }
 
@@ -148,14 +147,12 @@ export async function initPlatformApi() {
       const { StatusBar, Style } = await import('@capacitor/status-bar');
       await StatusBar.setStyle({ style: Style.Dark });
     } catch {
-      /* optional */
     }
     try {
       const { Keyboard, KeyboardResize } = await import('@capacitor/keyboard');
       await Keyboard.setResizeMode({ mode: KeyboardResize.Body });
       await Keyboard.setScroll({ isDisabled: false });
     } catch {
-      /* optional */
     }
   }
 

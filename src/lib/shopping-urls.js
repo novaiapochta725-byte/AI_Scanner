@@ -1,4 +1,4 @@
-﻿import { getRegion } from './regions.js';
+import { getRegion } from './regions.js';
 
 function q(query) {
   return encodeURIComponent(query);
@@ -73,7 +73,6 @@ export function extractGroundingLinks(chunks) {
     .filter((c) => c.uri && c.uri.startsWith('https://'));
 }
 
-/** Match offer to a specific product listing URL from Google Search grounding */
 export function findBestListingMatch(offer, groundingLinks) {
   if (!groundingLinks?.length) return null;
 
@@ -110,7 +109,6 @@ export function findBestListingMatch(offer, groundingLinks) {
   return bestScore >= 4 ? best : null;
 }
 
-/** Product listing URL only ΓÇö never a generic store search page */
 export function resolveProductListingUrl(offer, groundingLinks) {
   const match = findBestListingMatch(offer, groundingLinks);
   return match?.uri || null;

@@ -84,7 +84,6 @@ export class LiveTranslateSession {
     this.running = true;
     this.onStatus('connecting');
 
-    // Must run in user-gesture context on iOS — call before any long async chain
     this.playbackContext = new AudioContext({ sampleRate: OUTPUT_RATE });
     await this.playbackContext.resume();
 
@@ -164,7 +163,6 @@ export class LiveTranslateSession {
         try {
           this.ws?.close();
         } catch {
-          /* ignore */
         }
       }, 15000);
 

@@ -1,4 +1,3 @@
-/** BCP-47 languages supported by gemini-3.5-live-translate-preview */
 export const TRANSLATE_LANGUAGES = [
   { code: 'ru', name: 'Русский' },
   { code: 'en', name: 'English' },

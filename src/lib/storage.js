@@ -62,7 +62,6 @@ function removeLocal(key) {
   try {
     localStorage.removeItem(key);
   } catch {
-    /* ignore */
   }
 }
 
@@ -80,7 +79,6 @@ async function read(key) {
       }
     }
   } catch {
-    /* Preferences optional */
   }
   return null;
 }
@@ -96,7 +94,6 @@ async function write(key, value) {
       await withTimeout(Prefs.set({ key, value }), 2000);
     }
   } catch {
-    /* localStorage is source of truth */
   }
 }
 
@@ -106,7 +103,6 @@ async function remove(key) {
     const Prefs = await getPrefs();
     if (Prefs) await withTimeout(Prefs.remove({ key }), 1500);
   } catch {
-    /* ignore */
   }
 }
 

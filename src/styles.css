@@ -1,4 +1,3 @@
-/* iPhone 12 (390) → iPhone 17 Pro Max (440) — mobile-first layout */
 :root {
   --bg: #0f1117;
   --surface: #1a1d27;
@@ -14,13 +13,11 @@
   --radius: 14px;
   --radius-sm: 10px;
 
-  /* Safe areas — iPhone notch / Dynamic Island / home indicator */
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
 
-  /* Fluid type: 15px @ 390px → 17px @ 440px */
   --text-base: clamp(0.9375rem, 0.85rem + 0.35vw, 1.0625rem);
   --text-sm: clamp(0.8125rem, 0.78rem + 0.2vw, 0.875rem);
   --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
@@ -61,7 +58,6 @@ body {
   margin: 0 auto;
 }
 
-/* ── Header ── */
 .header {
   flex-shrink: 0;
   display: flex;
@@ -90,7 +86,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* ── Main scroll area ── */
 .main {
   flex: 1;
   overflow-y: auto;
@@ -133,7 +128,6 @@ body {
   margin-bottom: 4px;
 }
 
-/* ── Panels ── */
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -278,7 +272,6 @@ body {
   right: 8px;
 }
 
-/* ── Results ── */
 .result-empty,
 .result-loading,
 .history-empty {
@@ -400,7 +393,6 @@ body {
   font-size: var(--text-base);
 }
 
-/* ── Price agent ── */
 .price-section {
   display: flex;
   flex-direction: column;
@@ -592,7 +584,6 @@ body {
   font-size: var(--text-sm);
 }
 
-/* ── History ── */
 .history-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -637,7 +628,6 @@ body {
   color: var(--text-muted);
 }
 
-/* ── Settings ── */
 .settings-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -694,7 +684,6 @@ body {
   color: var(--danger);
 }
 
-/* ── Bottom tab bar (iOS style) ── */
 .tab-bar {
   flex-shrink: 0;
   display: grid;
@@ -735,7 +724,6 @@ body {
   letter-spacing: 0.01em;
 }
 
-/* ── Live Translate ── */
 .translate-settings {
   display: flex;
   flex-direction: column;
@@ -870,7 +858,6 @@ body {
   display: none !important;
 }
 
-/* ── Desktop / Electron fallback ── */
 @media (min-width: 768px) {
   .app-shell {
     max-width: 960px;
@@ -895,14 +882,12 @@ body {
   }
 }
 
-/* iPhone Pro Max — slightly larger history cards */
 @media (min-width: 428px) {
   .history-card img {
     height: 120px;
   }
 }
 
-/* Landscape — compact layout */
 @media (orientation: landscape) and (max-height: 500px) {
   .header-brand h1 {
     font-size: var(--text-base);

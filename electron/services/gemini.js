@@ -233,7 +233,6 @@ function parseResult(text) {
     try {
       return normalizeResult(JSON.parse(candidate));
     } catch {
-      // try next strategy
     }
   }
 

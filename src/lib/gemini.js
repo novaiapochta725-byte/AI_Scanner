@@ -128,13 +128,11 @@ async function callWithFallback(apiKey, body, timeoutMs) {
   }
 }
 
-/** Fast visual-only identification (~3–8s) */
 export async function analyzeProductVisual(apiKey, imageBase64, mimeType) {
   const text = await callWithFallback(apiKey, buildVisualBody(imageBase64, mimeType), VISUAL_TIMEOUT_MS);
   return parseResult(text);
 }
 
-/** Background Google Search enrich (~5–15s) — call without blocking UI */
 export async function enrichProductSearch(apiKey, product) {
   if ((product.confidence || 0) >= SKIP_ENRICH_CONFIDENCE) return null;
 
@@ -146,7 +144,6 @@ export async function enrichProductSearch(apiKey, product) {
   return parseResult(text);
 }
 
-/** Backward-compatible: visual only (enrich runs in UI layer) */
 export async function analyzeProduct(apiKey, imageBase64, mimeType) {
   return analyzeProductVisual(apiKey, imageBase64, mimeType);
 }

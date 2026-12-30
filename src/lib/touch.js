@@ -1,4 +1,3 @@
-/** Reliable button taps on iOS WKWebView (keyboard + scroll safe) */
 
 export function bindButton(el, handler) {
   if (!el) return () => {};
@@ -60,7 +59,6 @@ export async function dismissKeyboard() {
         new Promise((r) => setTimeout(r, 400)),
       ]);
     } catch {
-      /* optional */
     }
   }
   requestAnimationFrame(() => {

@@ -70,7 +70,6 @@ export function detectDefaultRegion() {
     if (tz?.startsWith('America/')) return 'US';
     if (tz === 'Europe/Berlin') return 'DE';
   } catch {
-    /* ignore */
   }
 
   const lang = (navigator.language || 'en-GB').toLowerCase();
